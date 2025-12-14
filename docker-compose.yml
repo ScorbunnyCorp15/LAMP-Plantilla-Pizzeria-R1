@@ -1,0 +1,28 @@
+services:
+  web:
+    image: php:8.2-apache
+    ports:
+      - "80:80"
+    depends_on:
+      - db
+    volumes:
+      - Web-orrialdearen-helvidea:/var/www/html
+  db:
+    image: mysql:8.1.0
+    environment:
+      MYSQL_USER: jon
+      MYSQL_PASSWORD: Elorrieta00
+      MYSQL_ROOT_PASSWORD: Elorrieta00
+      MYSQL_DATABASE: [Datubasearen-izena]
+    volumes:
+      - ./mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - "8080:80"    
+    depends_on:
+      - db    
+    environment:
+      PMA_HOST: db

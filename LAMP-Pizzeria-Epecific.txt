@@ -1,0 +1,18 @@
+CREAR CONEXIÓN A BASE DE DATOS
+    COMPROBAR IP DEL CONTENEDOR
+        docker inspect idcontenedormysql | grep IPAddress
+    EN CASO DE ERROR
+    Fatal error: Uncaught Error: Class "mysqli" not found in /var/www/html/db.php:<numero-linea> Stack trace: #0 {main} thrown in /var/www/html/db.php on line <numero-linea>
+        docker exec -it idcontenedorapache bash
+        docker-php-ext-install mysqli
+REINICIAMOS CONTENEDOR APACHE
+    docker restart idcontenedorapache
+SITEWEB POR DEFECTO
+    sudo docker cp idcontenedorapache:/etc/apache2/sites-available/000-default.conf .
+        EDITAMOS EL ARCHIVO 000-default.conf
+            AÑADIR ESTA LINEA
+            DirectoryIndex index.html index.cgi index.pl index.xhtml index.htm
+        ENVIAMOS DE NUEVO EL 000-default.conf AL CONTENEDOR
+        sudo docker cp 000-default.conf idcontenedorapache:/etc/apache2/sites-available/000-default.conf
+    REINICIAMOS CONTENEDOR APACHE
+        docker restart idcontenedorapache
